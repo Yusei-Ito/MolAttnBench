@@ -1,5 +1,9 @@
 ### Revisiting Attention Formulations for Molecular Transformers with Positional Encoding
 
+Yusei Ito, Aidar Alimbayev, Klea Ziu, Deepak Kumar, Kanta Ono, and Martin Takáč
+
+---
+
 This repository provides the implementation used for "Revisiting Attention Formulations for Molecular Transformers with Positional Encoding". 
 
 The implementation supports scalar and vector positional encodings injected at three locations:
