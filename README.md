@@ -10,6 +10,10 @@ The implementation supports scalar and vector positional encodings injected at t
 
 It also supports feature-dependent gating of vector positional encodings.
 
+## Citation
+
+Citation information will be added after publication.
+
 ## Repository Structure
 
 ```text
@@ -330,40 +334,92 @@ CUDA_VISIBLE_DEVICES=0 python train.py
 
 The current entry point directly loads `configs/default.yaml`. To use another configuration file, change the path passed to `main` at the end of `train.py`.
 
-## Targets
+## Dataset Preparation and Targets
 
-For QM9, the following target names are supported:
+Choose a dataset and target in `configs/default.yaml`. The examples below
+show only the fields to update. Keep the other settings in the file.
+Target names are case-sensitive.
 
-```text
-mu
-alpha
-homo
-lumo
-gap
-R
-ZPVE
-U_0
-U
-H
-G
-C_v
-U_0_atom
-U_atom
-H_atom
-G_atom
-```
+### QM9
 
-Set the target in the configuration file:
+QM9 is the default dataset. On the first run, PyTorch Geometric
+automatically downloads and processes it under `path_data_root`.
+Subsequent runs reuse the cached dataset.
 
 ```yaml
 dataloader_params:
+  dataset: "qm9"
+  path_data_root: "data_cache/full_QM9_paper_split"
   targets: ["alpha"]
 ```
 
-Learning rates used in the paper were:
+The default split uses 110,000 molecules for training, 10,000 for
+validation, and the remaining 10,831 for testing.
 
-- `3e-4` for `alpha`, `gap`, and `mu`
-- `1e-4` for `U_0_atom` and `ZPVE`
+**Supported targets**
+
+```text
+mu  alpha  homo  lumo  gap  R  ZPVE  U_0  U  H  G  C_v
+U_0_atom  U_atom  H_atom  G_atom
+```
+
+The paper reports results for five targets. Train a separate model for
+each target and set `optimizer_params.lr` to the corresponding maximum
+learning rate.
+
+| QM9 targets | Maximum learning rate |
+| --- | --- |
+| `alpha`, `gap`, `mu` | `0.0003` |
+| `U_0_atom`, `ZPVE` | `0.0001` |
+
+
+### Molecule3D
+
+Download the [Molecule3D raw data](https://drive.google.com/drive/folders/1y-EyoDYMvWZwClc2uvXrM4_hQBtM85BI?usp=sharing)
+manually. Extract the files and place them directly in
+`<path_data_root>/data/raw/`. With the example configuration below,
+the loader expects these seven files:
+
+```text
+data_cache/molecule3d/data/raw/
+├── properties.csv
+├── random_split_inds.json
+├── scaffold_split_inds.json
+├── combined_mols_0_to_1000000.sdf
+├── combined_mols_1000000_to_2000000.sdf
+├── combined_mols_2000000_to_3000000.sdf
+└── combined_mols_3000000_to_3899647.sdf
+```
+
+Use the filenames shown above. The first run processes both splits and
+caches them in `<path_data_root>/data/processed/`, so both JSON files
+are required even if you train on only one split. Keep `properties.csv`
+in the raw directory for subsequent runs.
+
+The example below selects the HOMO–LUMO gap on the random split.
+Set `split` to `"scaffold"` for the scaffold split. Increase
+`max_atomic_num` from the QM9 default to accommodate heavier elements.
+
+```yaml
+dataloader_params:
+  dataset: "molecule3d"
+  path_data_root: "data_cache/molecule3d"
+  targets: ["gap"]
+  split: "random"
+
+model_params:
+  graph_transformer:
+    max_atomic_num: 40
+```
+
+**Supported targets**
+
+```text
+Dipole_x  Dipole_y  Dipole_z  HOMO  LUMO  gap  Energy
+```
+
+For Molecule3D, we trained separate models for the two splits using
+`gap` as the target and a maximum learning rate of `0.0003`.
 
 ## Outputs
 
@@ -375,6 +431,4 @@ ExpName: ...
 ```
 
 
-## Citation
 
-Citation information will be added after publication.

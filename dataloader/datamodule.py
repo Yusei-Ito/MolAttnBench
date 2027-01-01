@@ -23,6 +23,7 @@ class DataModule():
                 batch_size = self.dataloader_params["batch_size"],
                 split = self.dataloader_params["split"],
                 standardize=standardize,
+                cutoff=self.dataloader_params.get("cutoff", -1.0),
             )
         elif dataloader_params["dataset"] == "rmd17":
             from dataloader import rmd17
