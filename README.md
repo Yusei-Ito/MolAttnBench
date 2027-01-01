@@ -1,4 +1,4 @@
-## Revisiting Attention Formulations for Molecular Transformers with Positional Encoding
+### Revisiting Attention Formulations for Molecular Transformers with Positional Encoding
 
 This repository provides the implementation used for "Revisiting Attention Formulations for Molecular Transformers with Positional Encoding". 
 
