@@ -1,0 +1,84 @@
+dataloader_params:
+  dataset: "qm9"
+  path_data_root: "data_cache/full_QM9_paper_split"
+  targets: ["alpha"]
+  batch_size: 256
+  predefined_split: "no"
+  standardize: true
+  cutoff: -1.0
+model_params:
+  mode: "graph_transformer"
+  graph_transformer:
+    max_atomic_num: 9
+    initialize:
+      mode: "atom_spec_w_spatial"
+      atom_spec_w_spatial:
+        rbf_dim: 32
+        d_max: 5.0
+        s: 1.0
+        cutoff: 5.0
+    d_model: 256
+    nhead: 8
+    num_layers: 8
+    dim_feedforward: 1024
+    dropout: 0.0
+    layer_norm_eps: 0.00001
+    aggregate: "mean"
+    attn_type: "softmax"  # softmax | sigmoid | silu
+    norm_type: "pre"     # pre | post | both | none (also disables LayerNorm in spatial initialization)
+    mlp_out_channels: [256, 256, 1]
+    mlp_out_use_bn: False
+    mlp_out_use_dropout: False
+    mlp_out_drop_prob: 0.0
+    position_encoding:
+      method:
+        vector_feature: ["rbf", "no", "rbf"] #[In, Out, ext]
+        vector_gating: ["no", "no", "proj_silu_mul_value"]
+        scalar_feature: ["cosine", "no", "cosine"] #[In, Out, ext]
+      vector:
+        rbf:
+          rbf_dim: 32
+          d_max: 5.0
+          s: 1.0
+          d_model: 256
+        rbf_w_atom_spec:
+          rbf_dim: 32
+          d_max: 5.0
+          s: 1.0
+          d_model: 256
+          nhead: 8
+        rbf_w_atom_spec_mul:
+          rbf_dim: 32
+          d_max: 5.0
+          s: 1.0
+          d_model: 256
+          nhead: 8
+      scalar:
+        cosine:
+          cutoff: 5.0
+optimizer_params:
+  mode: "cos_anneal"
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_eps: 1e-9
+  warmup_epochs: 6
+  eta_min_linear: 0.0
+  eta_min_cos: 0.0
+  decay_factor: 0.8
+  patience: 15
+  lr: 0.0003
+  use_grad_norm_crip: True
+  grad_norm_clip_value: 1.0
+  swa_epochs: 50
+loss_params:
+  mode: "l1"
+trainer_params:
+  accelerator: "cuda"
+  devices: [0]
+  max_epochs: 600
+  monitor: "val_loss"
+  monitor_mode: "min"
+SavePath: "results/QM9FullPaperSplits_w_value_pe_bs_256_lr_0p0003_cos_anneal/alpha"
+ExpName: "init__atom_spec_w_spatial__vector__rbf__no__rbf__vector_gate__no__no__proj_silu_mul_value__scalar__cosine__no__cosine"
+pretrain:
+  weights: "no"
