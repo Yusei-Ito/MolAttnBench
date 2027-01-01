@@ -4,8 +4,6 @@ Yusei Ito, Aidar Alimbayev*, Klea Ziu*, Deepak Kumar*, Kanta Ono, and Martin Tak
 
 ---
 
-This repository provides the implementation used for "Revisiting Attention Formulations for Molecular Transformers with Positional Encoding". 
-
 The implementation supports scalar and vector positional encodings injected at three locations:
 
 1. **Inside the softmax**, where positional information modifies attention logits.
