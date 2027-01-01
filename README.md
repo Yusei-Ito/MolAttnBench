@@ -1,6 +1,6 @@
 ### Revisiting Attention Formulations for Molecular Transformers with Positional Encoding
 
-Yusei Ito, Aidar Alimbayev, Klea Ziu, Deepak Kumar, Kanta Ono, and Martin Takáč
+Yusei Ito, Aidar Alimbayev*, Klea Ziu*, Deepak Kumar*, Kanta Ono, and Martin Takáč
 
 ---
 
