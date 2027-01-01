@@ -140,11 +140,6 @@ options apply independently to every encoder layer. For example, use
 | `both` | `y = LN1(x + Attn(LN1(x)))` | `z = LN2(y + FFN(y))` |
 | `none` | `y = x + Attn(x)` | `z = y + FFN(y)` |
 
-If omitted, `attn_type` defaults to `softmax` and `norm_type` to `both`.
-In `both` mode, the same `LN1` normalizes the attention input and the result
-of its residual addition. The FFN uses Post-LN.
-Save both settings with the checkpoint. The three modes with LayerNorm share
-parameter names and shapes. The `none` mode has no LayerNorm parameters.
 
 ### Positional Encoding Configuration
 
