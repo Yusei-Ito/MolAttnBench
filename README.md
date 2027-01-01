@@ -99,7 +99,7 @@ model_params:
     num_layers: 8
     dim_feedforward: 1024
     attn_type: "softmax"
-    norm_type: "both"
+    norm_type: "pre"
 ```
 
 ### Target standardization
